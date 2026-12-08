@@ -3,8 +3,8 @@ import glob, json, sys
 import cv2, numpy as np
 from PIL import Image, ImageEnhance, ImageFilter
 
-SRC = "/tmp/claude-0/s/206311881168/scratchpad/media"
-OUT = "/home/user/bigjoe-stitches/public/images"
+SRC = "./raw"  # original phone exports from Drive (not committed)
+OUT = "./public/images"
 
 def load(key):
     f = glob.glob(f"{SRC}/{key}*.webp")[0]
