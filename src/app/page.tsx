@@ -19,7 +19,7 @@ export default function Home() {
         <div className="hero-media">
           {media.hero.map((img, i) => (
             <div key={img.src}>
-              <Image src={img.src} alt={img.alt} fill preload={i === 0} sizes="(max-width: 760px) 100vw, 34vw" quality={85} />
+              <Image src={img.src} alt={img.alt} fill preload={i === 0} sizes="(max-width: 760px) 100vw, 34vw" />
             </div>
           ))}
         </div>

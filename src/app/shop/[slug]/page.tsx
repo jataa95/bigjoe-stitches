@@ -28,7 +28,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
         <div className="pdp-gallery">
           {p.images.map((img, i) => (
             <div className="frame" key={img.src}>
-              <Image src={img.src} alt={img.alt} fill preload={i === 0} sizes={i === 0 ? "(max-width: 900px) 100vw, 56vw" : "(max-width: 900px) 50vw, 28vw"} quality={85} />
+              <Image src={img.src} alt={img.alt} fill preload={i === 0} sizes={i === 0 ? "(max-width: 900px) 100vw, 56vw" : "(max-width: 900px) 50vw, 28vw"} />
             </div>
           ))}
         </div>
