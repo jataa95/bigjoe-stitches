@@ -34,9 +34,16 @@ const jsonLd = {
   sameAs: [site.instagram, site.tiktok],
 };
 
+// Turns on scroll fade-ins only when the browser can run them, and turns them off again
+// if the app hasn't started after 2.5s (old iOS, blocked or failed JS), so content never stays hidden.
+const revealGuard = `(function(){try{var d=document.documentElement;if(!("IntersectionObserver" in window))return;d.classList.add("reveal-on");setTimeout(function(){if(!window.__bjsReady)d.classList.remove("reveal-on")},2500)}catch(e){}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: revealGuard }} />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SmoothScroll />

@@ -17,6 +17,7 @@ export function Reveal({
   const ref = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
   useEffect(() => {
+    (window as Window & { __bjsReady?: boolean }).__bjsReady = true;
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(

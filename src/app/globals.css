@@ -227,18 +227,18 @@ p {
   transform: scaleX(0);
 }
 
-/* Reveal */
+/* Reveal: content is visible by default. It is only hidden for the fade-in when the
+   inline script in <head> has confirmed JS is running (html.reveal-on), and that class
+   is removed again if the app fails to start, so nothing can stay invisible. */
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
   transition:
     opacity 0.9s var(--ease) var(--d, 0ms),
     transform 1.1s var(--ease) var(--d, 0ms);
 }
 
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
+html.reveal-on .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(28px);
 }
 
 /* Media frames */
@@ -425,6 +425,7 @@ p {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
   color: #fff;
   display: flex;
